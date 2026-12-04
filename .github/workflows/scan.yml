@@ -30,7 +30,7 @@ jobs:
       - name: Install dependencies
         run: pip install requests pandas
 
-          - name: Run NSE Scanner
+      - name: Run NSE Scanner
         run: python scanner.py
 
       - name: Apply NSE Risk Filter
