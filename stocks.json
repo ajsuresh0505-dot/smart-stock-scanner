@@ -527,5 +527,21 @@
   ],
   "source": "NSE Official Bhavcopy",
   "total_scanned": 2792,
-  "risk_screened": false
+  "risk_screened": false,
+  "risk_sources": {
+    "ASM": {
+      "status": "failed",
+      "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/equities/List_of_securities_shortlisted_under_ASM.csv"
+    },
+    "GSM": {
+      "status": "failed",
+      "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/equities/gsm-latest.csv"
+    },
+    "ESM": {
+      "status": "failed",
+      "error": "404 Client Error: Not Found for url: https://nsearchives.nseindia.com/content/equities/esm-latest.csv"
+    }
+  },
+  "risk_excluded": [],
+  "surveillance_downloaded": false
 }
