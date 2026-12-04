@@ -1,1 +1,106 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Stock Scanner</title>
+<style>
+body{background:#0b1220;color:white;font-family:Arial;margin:0;padding:16px}
+h1{color:#4ade80;font-size:23px}
+.card{background:#172235;padding:16px;border-radius:12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.green{color:#4ade80}
+.yellow{color:#fbbf24}
+button{background:#15803d;color:white;border:0;padding:16px;width:100%;border-radius:10px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:10px 4px;border-bottom:1px solid #344155;text-align:left}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+
+<h1>SMART STOCK SCANNER</h1>
+<small>NSE INDIA | SMA 50 | BUY ONLY</small>
+
+<div class="grid">
+<div class="card">Price Range<h3>₹100 - ₹1000</h3></div>
+<div class="card">Min Volume<h3>2,00,000</h3></div>
+<div class="card green">BUY Confirmed<h2 id="buy">--</h2></div>
+<div class="card yellow">Waiting<h2 id="wait">--</h2></div>
+</div>
+
+<button onclick="loadStocks()">REFRESH STOCK LIST</button>
+
+<div class="card">
+<h3 class="green">BUY CONFIRMED STOCKS</h3>
+<p id="status">Loading...</p>
+<table>
+<thead>
+<tr>
+<th>Stock</th>
+<th>Close</th>
+<th>Volume</th>
+<th>Signal</th>
+</tr>
+</thead>
+<tbody id="stocks"></tbody>
+</table>
+</div>
+
+<div class="card">
+<h3>Strategy Settings</h3>
+<p>Timeframe: Daily</p>
+<p>Moving Average: SMA 50</p>
+<p>Waiting Period: Unlimited</p>
+<p>Direction: BUY ONLY</p>
+<p>Target Scan Time: 4:30 PM IST</p>
+</div>
+
+<script>
+async function loadStocks(){
+const status=document.getElementById("status");
+const table=document.getElementById("stocks");
+table.replaceChildren();
+document.getElementById("buy").textContent="--";
+document.getElementById("wait").textContent="--";
+status.textContent="Checking scan results...";
+
+try{
+const response=await fetch("stocks.json?t="+Date.now());
+if(!response.ok)throw new Error("Data unavailable");
+const data=await response.json();
+
+if(data.verified!==true || !Array.isArray(data.buy)){
+throw new Error("Verification unavailable");
+}
+
+document.getElementById("buy").textContent=data.buy.length;
+document.getElementById("wait").textContent=data.waiting?.length??"--";
+
+status.textContent="Scan date: "+data.date;
+
+if(data.buy.length===0){
+status.textContent+=" | No qualifying stocks";
+}
+
+data.buy.forEach(stock=>{
+const row=document.createElement("tr");
+[stock.symbol,stock.close,stock.volume,"BUY"].forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=value;
+row.appendChild(cell);
+});
+table.appendChild(row);
+});
+
+}catch(error){
+status.textContent="Verified market data not available.";
+}
+}
+loadStocks();
+</script>
+
+</body>
+</html>
+
