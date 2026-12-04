@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: stock-scanner
@@ -19,31 +21,48 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: Install dependencies
         run: pip install requests pandas
 
-      - name: Run NSE SMA50 Scanner
+      - name: Run NSE Scanner
         run: python scanner.py
 
-      - name: Update Results
-        if: always()
+      - name: Save Results
         run: |
-          if [ ! -f stocks.json ]; then
-            exit 1
-          fi
           git config user.name "Stock Scanner Bot"
           git config user.email "scanner@users.noreply.github.com"
           git add stocks.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update NSE stock scan"
+            git commit -m "Daily NSE stock update"
             git push
           fi
-          
+
+      - name: Prepare Website
+        run: |
+          mkdir -p website
+          cp index.html stocks.json website/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: website
+
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Publish Website
+        id: deployment
+        uses: actions/deploy-pages@v4
+        
