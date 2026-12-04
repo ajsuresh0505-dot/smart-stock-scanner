@@ -4,166 +4,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Stock Scanner</title>
+<title>Smart Stock Scanner V2</title>
+
 <style>
 *{box-sizing:border-box}
-body{background:#0b1220;color:white;font-family:Arial;margin:0;padding:15px}
-h1{color:#4ade80;font-size:24px}
-.card{background:#172235;padding:16px;border-radius:12px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+body{
+ background:#0b1220;
+ color:white;
+ font-family:Arial;
+ margin:0;
+ padding:15px;
+}
+h1{color:#4ade80;font-size:23px}
+h2{font-size:19px}
+.card{
+ background:#172235;
+ padding:15px;
+ border-radius:12px;
+ margin:12px 0;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+.num{font-size:28px;font-weight:bold}
 .green{color:#4ade80}
 .yellow{color:#fbbf24}
-.num{font-size:30px;font-weight:bold}
-button{background:#15803d;color:white;border:0;padding:14px;border-radius:8px;width:100%;font-size:16px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{padding:12px 5px;text-align:left;border-bottom:1px solid #334155}
+.red{color:#f87171}
+.gray{color:#94a3b8}
 small{color:#94a3b8}
 a{color:#60a5fa}
-.scroll{overflow-x:auto}
+button{
+ background:#15803d;
+ color:white;
+ border:0;
+ padding:14px;
+ border-radius:8px;
+ width:100%;
+ font-size:16px;
+}
+.stock{
+ background:#0b1220;
+ padding:12px;
+ border-radius:10px;
+ margin:10px 0;
+}
+.line{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin:9px 0;
+}
+details{
+ margin-top:12px;
+ color:#cbd5e1;
+ font-size:13px;
+}
+summary{cursor:pointer}
+.bar{
+ height:7px;
+ background:#334155;
+ border-radius:10px;
+ overflow:hidden;
+ margin:8px 0;
+}
+.fill{height:100%}
 </style>
 </head>
+
 <body>
 
-<h1>SMART STOCK SCANNER</h1>
-<small>NSE | DAILY | SMA 50</small>
+<h1>SMART STOCK SCANNER V2</h1>
+<small>NSE | SMA 50 | RISK ANALYSIS</small>
 
 <div class="card">
-<div id="status">Loading NSE data...</div>
-<p id="date"></p>
-<small id="risk"></small>
+ <div id="status">Loading...</div>
+ <p id="date"></p>
+ <small id="verification"></small>
 </div>
 
 <div class="grid">
-<div class="card">
-Total Scanned
-<div class="num" id="total">--</div>
-</div>
-<div class="card">
-BUY Candidates
-<div class="num green" id="buyCount">--</div>
-</div>
-<div class="card">
-WAITING
-<div class="num yellow" id="waitCount">--</div>
-</div>
-<div class="card">
-Minimum Volume
-<div class="num">2L</div>
-</div>
+ <div class="card">
+ Total Scanned
+ <div class="num" id="total">--</div>
+ </div>
+
+ <div class="card">
+ BUY Candidates
+ <div class="num green" id="buyCount">--</div>
+ </div>
+
+ <div class="card">
+ WAITING
+ <div class="num yellow" id="waitCount">--</div>
+ </div>
+
+ <div class="card">
+ HIGH ALERT
+ <div class="num red" id="highCount">--</div>
+ </div>
 </div>
 
-<button onclick="loadStocks()">Refresh Results</button>
+<button onclick="loadStocks()">Refresh Scanner</button>
 
 <div class="card">
-<h2 class="green">BUY Candidates</h2>
-<div class="scroll">
-<table>
-<thead>
-<tr><th>Stock</th><th>Close ₹</th><th>Volume</th></tr>
-</thead>
-<tbody id="buyList"></tbody>
-</table>
-</div>
+ <h2 class="green">BUY Candidates</h2>
+ <div id="buyList"></div>
 </div>
 
 <div class="card">
-<h2 class="yellow">WAITING Stocks</h2>
-<div class="scroll">
-<table>
-<thead>
-<tr><th>Stock</th><th>Close ₹</th><th>Breakout ₹</th></tr>
-</thead>
-<tbody id="waitList"></tbody>
-</table>
-</div>
+ <h2 class="yellow">WAITING Stocks</h2>
+ <div id="waitList"></div>
 </div>
 
 <div class="card">
-<h3>Scanner Rules</h3>
-<p>Daily SMA 50</p>
-<p>Daily Low ≥ ₹100</p>
-<p>Daily High ≤ ₹1000</p>
-<p>Volume ≥ 200,000</p>
-<p>BUY setup only</p>
-<small>Scheduled scan: 4:30 PM IST, weekdays. Results may be delayed.</small>
+ <h2>Risk Classification</h2>
+ <p class="green">NO TECHNICAL ALERT: 0–19</p>
+ <p class="yellow">CAUTION: 20–49</p>
+ <p class="red">HIGH ALERT: 50–100</p>
+ <p class="gray">UNVERIFIED: Data unavailable</p>
+ <small>
+ Technical risk score is not fraud probability.
+ Fundamental verification is not included.
+ </small>
+</div>
+
+<div class="card">
+ <h2>Scanner Rules</h2>
+ <p>Daily SMA 50</p>
+ <p>Daily Low ≥ ₹100</p>
+ <p>Daily High ≤ ₹1000</p>
+ <p>Volume ≥ 200,000</p>
+ <small>Scheduled scan: 4:30 PM IST, weekdays.</small>
 </div>
 
 <script>
 const el = id => document.getElementById(id);
 
-function render(id, stocks, waiting){
-  const body = el(id);
-  body.replaceChildren();
+function addText(parent,tag,value,cls=""){
+ const node=document.createElement(tag);
+ node.textContent=value;
+ node.className=cls;
+ parent.appendChild(node);
+ return node;
+}
 
-  if(!stocks.length){
-    const row = body.insertRow();
-    const cell = row.insertCell();
-    cell.colSpan = 3;
-    cell.textContent = "No matching stocks";
-    return;
-  }
+function line(parent,label,value){
+ const row=document.createElement("div");
+ row.className="line";
+ addText(row,"span",label);
+ addText(row,"span",value);
+ parent.appendChild(row);
+}
 
-  stocks.forEach(s=>{
-    const row = body.insertRow();
-    const link = document.createElement("a");
-    link.textContent = s.symbol;
-    link.href = "https://www.tradingview.com/chart/?symbol=" +
-      encodeURIComponent("NSE:" + s.symbol);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    row.insertCell().appendChild(link);
-    row.insertCell().textContent = Number(s.close).toFixed(2);
-    row.insertCell().textContent = waiting
-      ? Number(s.reference_high).toFixed(2)
-      : Number(s.volume).toLocaleString("en-IN");
-  });
+function number(value){
+ return value==null || !Number.isFinite(Number(value))
+ ? "N/A" : Number(value).toFixed(2);
+}
+
+function render(id,stocks,waiting){
+ const root=el(id);
+ root.replaceChildren();
+
+ if(!stocks.length){
+ addText(root,"p","No matching stocks");
+ return;
+ }
+
+ stocks.forEach(s=>{
+ const card=document.createElement("div");
+ card.className="stock";
+
+ const link=document.createElement("a");
+ link.textContent=s.symbol;
+ link.href="https://www.tradingview.com/chart/?symbol="+
+ encodeURIComponent("NSE:"+s.symbol);
+ link.target="_blank";
+ link.rel="noopener noreferrer";
+ card.appendChild(link);
+
+ line(card,"Price","₹"+number(s.close));
+ line(card,"Volume",Number(s.volume).toLocaleString("en-IN"));
+
+ if(waiting){
+ line(card,"Breakout Price","₹"+number(s.reference_high));
+ }
+
+ const status=s.risk_status || "UNVERIFIED";
+ const score=s.risk_score;
+
+ const cls=status==="HIGH ALERT"?"red":
+ status==="CAUTION"?"yellow":
+ status==="NO TECHNICAL ALERT"?"green":"gray";
+
+ addText(card,"p",status,cls);
+
+ line(card,"Risk Score",
+ score==null?"N/A":score+"/100");
+
+ if(score!=null && Number.isFinite(Number(score))){
+ const bar=document.createElement("div");
+ bar.className="bar";
+
+ const fill=document.createElement("div");
+ fill.className="fill";
+ fill.style.width=Math.max(0,Math.min(100,score))+"%";
+ fill.style.background=cls==="red"?"#f87171":
+ cls==="yellow"?"#fbbf24":"#4ade80";
+
+ bar.appendChild(fill);
+ card.appendChild(bar);
+ }
+
+ const details=document.createElement("details");
+ addText(details,"summary","View Risk Analysis");
+
+ line(details,"5 Day Change",number(s.change_5d)+"%");
+ line(details,"20 Day Change",number(s.change_20d)+"%");
+ line(details,"Volume Ratio",number(s.volume_ratio)+"x");
+ line(details,"Avg Traded Value","₹"+number(s.avg_turnover_cr)+" Cr");
+
+ const reasons=Array.isArray(s.risk_reasons)?
+ s.risk_reasons:[];
+
+ reasons.forEach(reason=>{
+ addText(details,"p","• "+reason);
+ });
+
+ if(!reasons.length){
+ addText(details,"p",
+ status==="UNVERIFIED"?
+ "Risk data unavailable":
+ "No configured technical warning triggered.");
+ }
+
+ addText(details,"p","Fundamentals: UNVERIFIED","gray");
+
+ card.appendChild(details);
+ root.appendChild(card);
+ });
 }
 
 async function loadStocks(){
-  el("status").textContent = "Loading...";
-  el("date").textContent = "";
-  el("risk").textContent = "";
-  ["total","buyCount","waitCount"].forEach(id=>{
-    el(id).textContent = "--";
-  });
-  el("buyList").replaceChildren();
-  el("waitList").replaceChildren();
+ el("status").textContent="Loading...";
+ el("date").textContent="";
+ el("verification").textContent="";
+ ["total","buyCount","waitCount","highCount"].forEach(id=>{
+ el(id).textContent="--";
+ });
+ el("buyList").replaceChildren();
+ el("waitList").replaceChildren();
 
-  try{
-    const response = await fetch(
-      "./stocks.json?t=" + Date.now(),
-      {cache:"no-store"}
-    );
+ try{
+ const response=await fetch(
+ "./stocks.json?t="+Date.now(),
+ {cache:"no-store"}
+ );
 
-    if(!response.ok) throw new Error("Data unavailable");
+ if(!response.ok)throw new Error("Data unavailable");
 
-    const data = await response.json();
+ const data=await response.json();
 
-    if(data.error) throw new Error(data.error);
+ if(data.error)throw new Error(data.error);
 
-    if(!data.date ||
-       !Array.isArray(data.buy) ||
-       !Array.isArray(data.waiting)){
-      throw new Error("Invalid scan data");
-    }
+ if(!data.date ||
+ !Array.isArray(data.buy) ||
+ !Array.isArray(data.waiting)){
+ throw new Error("Invalid scan data");
+ }
 
-    el("status").textContent = "NSE Scan Results";
-    el("date").textContent = "Trading date: " + data.date;
-    el("total").textContent = data.total_scanned ?? "--";
-    el("buyCount").textContent = data.buy.length;
-    el("waitCount").textContent = data.waiting.length;
+ const all=[...data.buy,...data.waiting];
 
-    el("risk").textContent = data.risk_screened === true
-      ? "Risk screening completed"
-      : "Risk verification pending. Candidates only.";
+ el("status").textContent="NSE Scan Results";
+ el("date").textContent="Trading Date: "+data.date;
 
-    render("buyList",data.buy,false);
-    render("waitList",data.waiting,true);
+ el("verification").textContent=
+ "Surveillance: "+
+ (data.risk_screened===true?"Screened":"Unverified")+
+ " | Fundamentals: Unverified";
 
-  }catch(error){
-    el("status").textContent = "Unable to load scan results";
-    el("risk").textContent = error.message;
-  }
+ el("total").textContent=data.total_scanned??"--";
+ el("buyCount").textContent=data.buy.length;
+ el("waitCount").textContent=data.waiting.length;
+
+ el("highCount").textContent=all.filter(
+ s=>s.risk_status==="HIGH ALERT"
+ ).length;
+
+ render("buyList",data.buy,false);
+ render("waitList",data.waiting,true);
+
+ }catch(error){
+ el("status").textContent="Unable to load results";
+ el("verification").textContent=error.message;
+ }
 }
 
 loadStocks();
