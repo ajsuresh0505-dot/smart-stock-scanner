@@ -13,7 +13,17 @@
       "sma50": 194.5,
       "reference_high": 199.85,
       "setup_date": "2026-12-01",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 12.34,
+      "change_20d": 15.44,
+      "volume_ratio": 32.82,
+      "avg_turnover_cr": 52.21,
+      "fundamental_verified": false
     },
     {
       "symbol": "SKMEGGPROD",
@@ -26,7 +36,17 @@
       "sma50": 215.32,
       "reference_high": 227.38,
       "setup_date": "2026-11-30",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 15.04,
+      "change_20d": 14.31,
+      "volume_ratio": 90.63,
+      "avg_turnover_cr": 24.86,
+      "fundamental_verified": false
     },
     {
       "symbol": "PROSTARM",
@@ -39,7 +59,17 @@
       "sma50": 130.35,
       "reference_high": 135.85,
       "setup_date": "2026-11-30",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Low average traded value"
+      ],
+      "change_5d": 6.37,
+      "change_20d": 6.61,
+      "volume_ratio": 3.79,
+      "avg_turnover_cr": 2.34,
+      "fundamental_verified": false
     },
     {
       "symbol": "BLS",
@@ -52,7 +82,15 @@
       "sma50": 221.3,
       "reference_high": 228.9,
       "setup_date": "2026-12-01",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 6.15,
+      "change_20d": 6.22,
+      "volume_ratio": 0.77,
+      "avg_turnover_cr": 14.77,
+      "fundamental_verified": false
     },
     {
       "symbol": "CYIENTDLM",
@@ -65,7 +103,15 @@
       "sma50": 853.27,
       "reference_high": 865.25,
       "setup_date": "2026-12-02",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 14.34,
+      "change_20d": 18.2,
+      "volume_ratio": 1.49,
+      "avg_turnover_cr": 20.54,
+      "fundamental_verified": false
     },
     {
       "symbol": "CAMPUS",
@@ -78,7 +124,15 @@
       "sma50": 198.63,
       "reference_high": 203.7,
       "setup_date": "2026-12-01",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 6.09,
+      "change_20d": 5.62,
+      "volume_ratio": 0.54,
+      "avg_turnover_cr": 12.6,
+      "fundamental_verified": false
     },
     {
       "symbol": "MIIL",
@@ -91,7 +145,15 @@
       "sma50": 676.43,
       "reference_high": 699.0,
       "setup_date": "2026-11-30",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 12.25,
+      "change_20d": 5.23,
+      "volume_ratio": 2.8,
+      "avg_turnover_cr": 8.14,
+      "fundamental_verified": false
     },
     {
       "symbol": "CMLL",
@@ -104,7 +166,15 @@
       "sma50": 533.03,
       "reference_high": 542.0,
       "setup_date": "2026-12-01",
-      "signal": "BUY"
+      "signal": "BUY",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 3.88,
+      "change_20d": 4.01,
+      "volume_ratio": 0.51,
+      "avg_turnover_cr": 22.23,
+      "fundamental_verified": false
     }
   ],
   "waiting": [
@@ -119,7 +189,17 @@
       "sma50": 307.07,
       "reference_high": 319.7,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 8.3,
+      "change_20d": -0.85,
+      "volume_ratio": 64.9,
+      "avg_turnover_cr": 95.48,
+      "fundamental_verified": false
     },
     {
       "symbol": "SHIPROCKET",
@@ -132,7 +212,17 @@
       "sma50": 123.18,
       "reference_high": 128.5,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 12.42,
+      "change_20d": -5.02,
+      "volume_ratio": 9.14,
+      "avg_turnover_cr": 58.61,
+      "fundamental_verified": false
     },
     {
       "symbol": "KECL",
@@ -145,7 +235,17 @@
       "sma50": 113.63,
       "reference_high": 133.06,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 22.23,
+      "change_20d": 19.88,
+      "volume_ratio": 100.83,
+      "avg_turnover_cr": 11.48,
+      "fundamental_verified": false
     },
     {
       "symbol": "EXICOM",
@@ -158,7 +258,17 @@
       "sma50": 140.24,
       "reference_high": 145.4,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 11.62,
+      "change_20d": 8.36,
+      "volume_ratio": 29.18,
+      "avg_turnover_cr": 15.86,
+      "fundamental_verified": false
     },
     {
       "symbol": "FIRSTCRY",
@@ -171,7 +281,15 @@
       "sma50": 170.07,
       "reference_high": 177.43,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 8.43,
+      "change_20d": 7.14,
+      "volume_ratio": 0.71,
+      "avg_turnover_cr": 185.89,
+      "fundamental_verified": false
     },
     {
       "symbol": "CMSINFO",
@@ -184,7 +302,17 @@
       "sma50": 214.79,
       "reference_high": 224.0,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 5.53,
+      "change_20d": 2.75,
+      "volume_ratio": 6.85,
+      "avg_turnover_cr": 19.0,
+      "fundamental_verified": false
     },
     {
       "symbol": "RBLBANK",
@@ -197,7 +325,15 @@
       "sma50": 387.09,
       "reference_high": 402.0,
       "setup_date": "2026-11-20",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 0.19,
+      "change_20d": 11.36,
+      "volume_ratio": 0.9,
+      "avg_turnover_cr": 148.33,
+      "fundamental_verified": false
     },
     {
       "symbol": "FSL",
@@ -210,7 +346,15 @@
       "sma50": 280.04,
       "reference_high": 289.0,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": -0.52,
+      "change_20d": -0.47,
+      "volume_ratio": 2.38,
+      "avg_turnover_cr": 36.8,
+      "fundamental_verified": false
     },
     {
       "symbol": "AEQUS",
@@ -223,7 +367,15 @@
       "sma50": 242.32,
       "reference_high": 245.0,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 10.33,
+      "change_20d": 16.73,
+      "volume_ratio": 0.86,
+      "avg_turnover_cr": 70.97,
+      "fundamental_verified": false
     },
     {
       "symbol": "SKIPPER",
@@ -236,7 +388,15 @@
       "sma50": 517.97,
       "reference_high": 537.5,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 4.96,
+      "change_20d": 2.14,
+      "volume_ratio": 3.48,
+      "avg_turnover_cr": 27.18,
+      "fundamental_verified": false
     },
     {
       "symbol": "GPIL",
@@ -249,7 +409,15 @@
       "sma50": 212.02,
       "reference_high": 219.4,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 2.08,
+      "change_20d": 11.84,
+      "volume_ratio": 1.08,
+      "avg_turnover_cr": 31.26,
+      "fundamental_verified": false
     },
     {
       "symbol": "DCXINDIA",
@@ -262,7 +430,15 @@
       "sma50": 149.25,
       "reference_high": 157.59,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 9.62,
+      "change_20d": 11.01,
+      "volume_ratio": 0.38,
+      "avg_turnover_cr": 63.44,
+      "fundamental_verified": false
     },
     {
       "symbol": "SOLEX",
@@ -275,7 +451,17 @@
       "sma50": 626.17,
       "reference_high": 715.6,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Abnormal volume spike"
+      ],
+      "change_5d": 20.68,
+      "change_20d": 23.28,
+      "volume_ratio": 18.84,
+      "avg_turnover_cr": 7.54,
+      "fundamental_verified": false
     },
     {
       "symbol": "JSWENERGY",
@@ -288,7 +474,15 @@
       "sma50": 495.29,
       "reference_high": 509.1,
       "setup_date": "2026-12-01",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 3.25,
+      "change_20d": -0.34,
+      "volume_ratio": 0.57,
+      "avg_turnover_cr": 94.0,
+      "fundamental_verified": false
     },
     {
       "symbol": "REDTAPE",
@@ -301,7 +495,15 @@
       "sma50": 109.73,
       "reference_high": 121.49,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 6.94,
+      "change_20d": 2.81,
+      "volume_ratio": 0.83,
+      "avg_turnover_cr": 14.56,
+      "fundamental_verified": false
     },
     {
       "symbol": "GLASSWALL",
@@ -314,7 +516,15 @@
       "sma50": 253.99,
       "reference_high": 268.95,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 8.33,
+      "change_20d": 14.99,
+      "volume_ratio": 0.6,
+      "avg_turnover_cr": 43.4,
+      "fundamental_verified": false
     },
     {
       "symbol": "SUVEN",
@@ -327,7 +537,15 @@
       "sma50": 287.75,
       "reference_high": 304.3,
       "setup_date": "2026-12-01",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 13.92,
+      "change_20d": 16.25,
+      "volume_ratio": 1.51,
+      "avg_turnover_cr": 15.31,
+      "fundamental_verified": false
     },
     {
       "symbol": "MAFANG",
@@ -340,7 +558,15 @@
       "sma50": 245.71,
       "reference_high": 250.59,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 9.57,
+      "change_20d": 15.48,
+      "volume_ratio": 0.74,
+      "avg_turnover_cr": 21.96,
+      "fundamental_verified": false
     },
     {
       "symbol": "MARINE",
@@ -353,7 +579,15 @@
       "sma50": 427.84,
       "reference_high": 455.8,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 7.53,
+      "change_20d": 7.78,
+      "volume_ratio": 0.53,
+      "avg_turnover_cr": 56.29,
+      "fundamental_verified": false
     },
     {
       "symbol": "NDLVENTURE",
@@ -366,7 +600,18 @@
       "sma50": 113.66,
       "reference_high": 130.57,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 40,
+      "risk_reasons": [
+        "Abnormal volume spike",
+        "Low average traded value"
+      ],
+      "change_5d": 23.7,
+      "change_20d": 22.02,
+      "volume_ratio": 38.17,
+      "avg_turnover_cr": 0.65,
+      "fundamental_verified": false
     },
     {
       "symbol": "AEROENTER",
@@ -379,7 +624,15 @@
       "sma50": 126.36,
       "reference_high": 130.66,
       "setup_date": "2026-12-02",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 6.45,
+      "change_20d": 4.59,
+      "volume_ratio": 0.95,
+      "avg_turnover_cr": 8.54,
+      "fundamental_verified": false
     },
     {
       "symbol": "TRIVENI",
@@ -392,7 +645,15 @@
       "sma50": 239.35,
       "reference_high": 252.35,
       "setup_date": "2026-12-01",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 4.95,
+      "change_20d": 0.72,
+      "volume_ratio": 0.5,
+      "avg_turnover_cr": 18.4,
+      "fundamental_verified": false
     },
     {
       "symbol": "BLUEJET",
@@ -405,7 +666,15 @@
       "sma50": 526.4,
       "reference_high": 543.0,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 5.07,
+      "change_20d": 7.77,
+      "volume_ratio": 0.52,
+      "avg_turnover_cr": 54.8,
+      "fundamental_verified": false
     },
     {
       "symbol": "QUESS",
@@ -418,7 +687,15 @@
       "sma50": 332.53,
       "reference_high": 338.75,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 3.43,
+      "change_20d": 5.9,
+      "volume_ratio": 1.7,
+      "avg_turnover_cr": 8.57,
+      "fundamental_verified": false
     },
     {
       "symbol": "NRBBEARING",
@@ -431,7 +708,15 @@
       "sma50": 477.27,
       "reference_high": 488.45,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 13.01,
+      "change_20d": 4.11,
+      "volume_ratio": 0.88,
+      "avg_turnover_cr": 20.96,
+      "fundamental_verified": false
     },
     {
       "symbol": "EPL",
@@ -444,7 +729,15 @@
       "sma50": 231.63,
       "reference_high": 239.36,
       "setup_date": "2026-11-25",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": -1.37,
+      "change_20d": 3.31,
+      "volume_ratio": 0.44,
+      "avg_turnover_cr": 16.55,
+      "fundamental_verified": false
     },
     {
       "symbol": "ACI",
@@ -457,7 +750,15 @@
       "sma50": 455.33,
       "reference_high": 465.05,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 7.39,
+      "change_20d": 5.24,
+      "volume_ratio": 0.81,
+      "avg_turnover_cr": 17.61,
+      "fundamental_verified": false
     },
     {
       "symbol": "CEIGALL",
@@ -470,7 +771,15 @@
       "sma50": 382.71,
       "reference_high": 386.4,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 0.68,
+      "change_20d": -3.3,
+      "volume_ratio": 1.2,
+      "avg_turnover_cr": 9.36,
+      "fundamental_verified": false
     },
     {
       "symbol": "ASHIKAG",
@@ -483,7 +792,12 @@
       "sma50": 404.26,
       "reference_high": 411.2,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "UNVERIFIED",
+      "risk_score": null,
+      "risk_reasons": [
+        "Insufficient history"
+      ]
     },
     {
       "symbol": "JUBLINGREA",
@@ -496,7 +810,15 @@
       "sma50": 604.61,
       "reference_high": 609.85,
       "setup_date": "2026-12-03",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 8.58,
+      "change_20d": 7.77,
+      "volume_ratio": 1.02,
+      "avg_turnover_cr": 13.24,
+      "fundamental_verified": false
     },
     {
       "symbol": "NCLIND",
@@ -509,7 +831,17 @@
       "sma50": 167.25,
       "reference_high": 174.9,
       "setup_date": "2026-11-27",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "CAUTION",
+      "risk_score": 20,
+      "risk_reasons": [
+        "Low average traded value"
+      ],
+      "change_5d": 1.38,
+      "change_20d": 4.2,
+      "volume_ratio": 3.34,
+      "avg_turnover_cr": 1.23,
+      "fundamental_verified": false
     },
     {
       "symbol": "THYROCARE",
@@ -522,7 +854,15 @@
       "sma50": 510.54,
       "reference_high": 554.7,
       "setup_date": "2026-11-20",
-      "signal": "WAITING"
+      "signal": "WAITING",
+      "risk_status": "NO TECHNICAL ALERT",
+      "risk_score": 0,
+      "risk_reasons": [],
+      "change_5d": 0.92,
+      "change_20d": 8.83,
+      "volume_ratio": 0.22,
+      "avg_turnover_cr": 48.01,
+      "fundamental_verified": false
     }
   ],
   "source": "NSE Official Bhavcopy",
@@ -543,5 +883,7 @@
     }
   },
   "risk_excluded": [],
-  "surveillance_downloaded": false
+  "surveillance_downloaded": false,
+  "risk_analysis_version": "2.0",
+  "fundamental_verified": false
 }
